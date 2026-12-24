@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta Digital - Jardín Secreto</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts inspiradas en la imagen de referencia: Great Vibes / Alex Brush (cursiva elegante) + Cormorant Garamond (editorial serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconos elegantes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-burgundy': '#14090c',
+                        'velvet-plum': '#241116',
+                        'dusty-rose': '#b3838c',
+                        'blush-petal': '#e2c2c8',
+                        'muted-mauve': '#7a525b',
+                    },
+                    fontFamily: {
+                        'script': ['"Alex Brush"', 'cursive'],
+                        'editorial': ['"Cormorant Garamond"', 'serif'],
+                        'sans-clean': ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen relative flex flex-col justify-between selection:bg-dusty-rose selection:text-dark-burgundy">
+
+    <!-- ========================================== -->
+    <!-- VIDEO DE FONDO EN MOVIMIENTO (ATMOSFÉRICO) -->
+    <!-- ========================================== -->
+    <div class="fixed inset-0 w-full h-full z-0 overflow-hidden bg-dark-burgundy">
+        <!-- Video floral/pétalos oscuros en movimiento con poster de respaldo -->
+        <video 
+            id="bg-video" 
+            autoplay 
+            loop 
+            muted 
+            playsinline 
+            poster="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1920&auto=format&fit=crop"
+            class="w-full h-full object-cover opacity-45 animate-slow-zoom filter contrast-125 brightness-75">
+            <!-- Video libre de derechos de flores oscuras y pétalos en movimiento -->
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-pink-flowers-moving-in-the-wind-42862-large.mp4" type="video/mp4">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-roses-in-the-dark-with-water-drops-42868-large.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Capas de degradado estilo editorial oscuro (como la imagen de referencia) -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#14090c]/85 via-[#1f0d12]/60 to-[#14090c]/95"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#0d0407_100%)] opacity-80"></div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- REPRODUCTOR DE MÚSICA MP3 FLOTANTE         -->
+    <!-- ========================================== -->
+    <header class="relative z-30 w-full px-6 py-5 flex justify-between items-center max-w-6xl mx-auto">
+        <!-- Marca / Monograma estilo "MarJan" de la referencia -->
+        <div class="font-script text-3xl sm:text-4xl text-blush-petal tracking-wide opacity-90 select-none">
+            Para Ti
+        </div>
+
+        <!-- Control de Música MP3 -->
+        <div class="flex items-center gap-3 bg-[#1f0d12]/80 backdrop-blur-md border border-dusty-rose/30 px-4 py-2 rounded-full shadow-lg">
+            <!-- Ecualizador animado -->
+            <div id="equalizer" class="flex items-end gap-[3px] h-4 w-4 justify-center">
+                <span class="music-bar h-1"></span>
+                <span class="music-bar h-2"></span>
+                <span class="music-bar h-1"></span>
+                <span class="music-bar h-1"></span>
+            </div>
+
+            <div class="hidden sm:flex flex-col text-left mr-2">
+                <span class="font-editorial italic text-xs text-blush-petal leading-none">Melodía Nocturna</span>
+                <span id="music-status" class="font-sans-clean text-[10px] text-dusty-rose tracking-widest uppercase mt-0.5">Pausado</span>
+            </div>
+
+            <button 
+                id="music-toggle-btn" 
+                onclick="toggleMusic()" 
+                aria-label="Reproducir o pausar música"
+                class="w-9 h-9 rounded-full bg-dusty-rose/20 hover:bg-dusty-rose/40 border border-dusty-rose/50 flex items-center justify-center text-blush-petal transition-all duration-300 cursor-pointer">
+                <i id="music-icon" class="fas fa-play text-xs ml-0.5"></i>
+            </button>
+        </div>
+
+        <audio id="bg-music" loop preload="auto">
+           <source src="Music/hasta-que-amanezca.mp3"
+           type="audio/mpeg">
+           <source src="Music/hasta-que-amanezca.mp3"
+           ype="audio/mpeg">
+        </audio>
+    </header>
+
+
+    <!-- ========================================== -->
+    <!-- CONTENIDO CENTRAL: SOBRE Y CARTA           -->
+    <!-- ========================================== -->
+    <main class="relative z-20 flex-grow flex items-center justify-center px-4 py-6 sm:py-10">
+
+        <!-- 1. VISTA DEL SOBRE CERRADO (ESTADO INICIAL) -->
+        <div id="envelope-stage" class="w-full max-w-lg mx-auto flex flex-col items-center perspective-1000 transition-all duration-700">
+            
+            <!-- Título poético superior inspirado en "Fresh From Our Garden" -->
+            <div class="text-center mb-8 animate-fade-in">
+                <p class="font-sans-clean text-[11px] uppercase tracking-[0.35em] text-dusty-rose mb-2">Una nota especial</p>
+                <h1 class="font-script text-5xl sm:text-6xl text-dusty-rose/90 drop-shadow-md leading-tight">
+                    Desde el Corazón
+                </h1>
+            </div>
+
+            <!-- Estructura del Sobre -->
+            <div id="envelope" onclick="openEnvelope()" class="envelope-wrapper relative w-full aspect-[16/10] max-w-[440px] bg-gradient-to-br from-[#2b141a] to-[#17090d] rounded-xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] border border-dusty-rose/30 cursor-pointer group overflow-hidden">
+                
+                <!-- Textura sutil de papel aterciopelado -->
+                <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#b3838c_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+                <!-- Pliegues inferiores del sobre -->
+                <div class="absolute inset-0 bg-[#220f14]" style="clip-path: polygon(0 0, 50% 55%, 0 100%);"></div>
+                <div class="absolute inset-0 bg-[#1e0d11]" style="clip-path: polygon(100% 0, 50% 55%, 100% 100%);"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#16080b] to-[#291218] border-t border-dusty-rose/20" style="clip-path: polygon(0 100%, 50% 48%, 100% 100%);"></div>
+
+                <!-- Solapa Superior del Sobre -->
+                <div class="envelope-flap absolute inset-0 bg-gradient-to-b from-[#361921] to-[#240f15] z-10 shadow-xl"></div>
+
+                <!-- Sello de Cera Central con Iniciales -->
+                <div class="wax-seal absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-[#8c4f5c] via-[#66333e] to-[#3d1b23] border-2 border-[#b3838c]/50 flex items-center justify-center group-hover:scale-105">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-blush-petal/30 flex items-center justify-center">
+                        <span class="font-script text-2xl sm:text-3xl text-blush-petal">Y&D</span>
+                    </div>
+                </div>
+
+                <!-- Detalle esquina inferior -->
+                <div class="absolute bottom-3 right-4 z-20 font-editorial italic text-xs text-dusty-rose/70">
+                    / 01
+                </div>
+            </div>
+
+            <!-- Instrucción para abrir -->
+            <button onclick="openEnvelope()" class="mt-8 group flex flex-col items-center gap-2 text-blush-petal/80 hover:text-blush-petal transition-colors cursor-pointer">
+                <span class="font-sans-clean text-xs uppercase tracking-[0.25em] border-b border-dusty-rose/40 pb-1 group-hover:border-blush-petal transition-all">
+                    Toca el sello para abrir la carta
+                </span>
+                <span class="text-[11px] font-editorial italic text-dusty-rose">
+                    ( te amo de aqui al universo mas)
+                </span>
+            </button>
+        </div>
+
+        <!-- 2. VISTA DE LA CARTA ABIERTA (CON 3 FOTOS Y ESTÉTICA EDITORIAL) -->
+        <article id="letter-stage" class="hidden opacity-0 translate-y-8 letter-container w-full max-w-4xl mx-auto bg-[#1a0b0f]/92 backdrop-blur-xl border border-dusty-rose/30 rounded-2xl shadow-[0_30px_80px_rgba(0,0,0,0.9)] overflow-hidden">
+            
+            <!-- Cabecera Editorial de la Carta (Inspirada en la parte superior de tu imagen) -->
+            <div class="relative h-64 sm:h-80 w-full overflow-hidden">
+                <!-- Imagen de cabecera floral oscura -->
+                <img 
+                    src="https://res.cloudinary.com/aqrnxaow/image/upload/v1797564011/CARTA.png" 
+                    onerror="this.src='https://placehold.co/1200x500/241116/e2c2c8?text=Jardin+Nocturno'"
+                    alt="Peonías rosadas en fondo oscuro" 
+                    class="w-full h-full object-cover object-center filter brightness-75 contrast-110">
+                
+                <!-- Degradado oscuro hacia el texto -->
+                <div class="absolute inset-0 bg-gradient-to-r from-[#14090c]/95 via-[#14090c]/60 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1a0b0f] via-transparent to-[#14090c]/40"></div>
+
+                <!-- Botón superior para volver a cerrar el sobre -->
+                <div class="absolute top-5 right-5 z-20 flex gap-3">
+                    <button onclick="closeEnvelope()" class="px-4 py-1.5 rounded-full bg-[#14090c]/70 hover:bg-dusty-rose/30 border border-dusty-rose/40 text-xs font-sans-clean tracking-widest uppercase text-blush-petal transition-all cursor-pointer">
+                        <i class="fas fa-envelope mr-1.5"></i> Cerrar sobre
+                    </button>
+                </div>
+
+                <!-- Título Cursivo Estilo "Fresh From Our Garden" -->
+                <div class="absolute bottom-6 left-6 sm:left-12 z-10 max-w-md">
+                    <p class="font-sans-clean text-[10px] uppercase tracking-[0.3em] text-dusty-rose mb-1">Edición Especial • Para Siempre</p>
+                    <h2 class="font-script text-5xl sm:text-7xl text-dusty-rose leading-[0.88] drop-shadow-lg">
+                        Feliz <br>
+                        <span class="text-blush-petal">Navidad Baby</span>
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Cuerpo de la Carta y Galería de 3 Fotos -->
+            <div class="px-6 sm:px-12 py-8 sm:py-10 bg-gradient-to-b from-[#1a0b0f] to-[#261218]">
+                
+                <!-- Mensaje Principal de la Carta -->
+                <div class="max-w-2xl mx-auto text-center mb-12">
+                    <div class="inline-block w-12 h-[1px] bg-dusty-rose/50 mb-6"></div>
+                    <p class="font-editorial italic text-xl sm:text-2xl text-blush-petal leading-relaxed mb-5">
+                        " Como dijo  Mario Benedetti Te quiero así, como eres, con todo lo bueno que no ves, con todo lo malo que dices tener Baby."
+                    </p>
+                    <p class="font-editorial text-base sm:text-lg text-dusty-rose/90 leading-relaxed font-light">
+                        Desde el momento en que llegaste a mi vida, Bebyyy, fue el instante en el cual mi cuerpo y mi mente cambiaron, y mi alma se fue volviendo suya, amándolo y queriéndolo más al pasar de los días.
+
+Un amor tan inmenso que me faltarían libros y manos para poder expresarle lo que siente mi alma y mi ser. Cada día me pongo a pensar y siempre termino en la misma conclusión: quiero tener una vida con usted a mi lado, pasando cada etapa de nuestros días en este planeta terrenal que Dios creó, para amarnos, respetarnos y apoyarnos cada día.
+
+Sabiendo que no todos los días serán fáciles, que algunos incluso serán agotadores, pero en mi corazón y en mi alma, Bebyyy, lo elijo hoy, mañana y por los siglos de los siglos. Usted es My más grande amor.
+
+Hoy, 24 de diciembre, quiero que sepa que deseo vivir muchísimas Navidades a su lado, con este amor que cada día y cada minuto aumenta y que solo lo quiere a usted, Bebyyy.
+
+¡Te amooooo, Bebyyy helmoshoooo! Y amoooo cómo eres. Disfruta muchoooo esta Navidad tan maravillosa que nos acompaña junto a nuestras familias, hasta que amanezca.
+
+Asimismo, Bebyyy, acepte mis más grandes gracias, My babyyy helmoshoooo, por aquellas veces en las que me ayuda, por esos momentos en los que me regala cositas que me encantan, por escucharme y siempre prestarme atención a cada palabra, por amarme y quererme aunque a veces sea difícil de entender, y por cuidarme.
+
+¡Te amoooooo, My papita hermosa! 
+                    </p>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- GALERÍA DE 3 FOTOS ESTILO EDITORIAL        -->
+                <!-- ========================================== -->
+                <div class="mb-10">
+                    <div class="flex items-center justify-between mb-6 border-b border-dusty-rose/20 pb-2">
+                        <span class="font-sans-clean text-xs uppercase tracking-[0.25em] text-dusty-rose">Tres Instantes Eternos</span>
+                        <span class="font-editorial italic text-sm text-blush-petal/70">Colección Privada</span>
+                    </div>
+
+                    <!-- Grid responsivo de 3 fotografías con numeración estilo /05, /07 de la imagen -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-start">
+                        
+                        <!-- FOTO 1 -->
+                        <div class="photo-card group relative bg-[#12070a] rounded-xl overflow-hidden border border-dusty-rose/25 shadow-xl cursor-pointer" onclick="openPhotoModal(0)">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img 
+                                    src="https://res.cloudinary.com/aqrnxaow/image/upload/v1797563743/WhatsApp_Image_20-12-15_at_4.02.05_PM.jpg" 
+                                    onerror="this.src='https://placehold.co/600x800/241116/e2c2c8?text=Momento+01'"
+                                    alt="Colección Primavera" 
+                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter brightness-90 contrast-110">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#12070a] via-transparent to-black/30"></div>
+                                
+                                <!-- Número estilo editorial de la imagen de referencia -->
+                                <span class="absolute top-3 right-4 font-editorial text-2xl text-blush-petal/80 tracking-wider">/01</span>
+                                
+                                <!-- Título inferior estilo "spring collection" -->
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <h3 class="font-editorial text-xl text-blush-petal leading-tight">el primer</h3>
+                                    <p class="font-editorial italic text-lg text-dusty-rose leading-tight">encuentro</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FOTO 2 (Ligeramente desplazada en desktop para dinamismo editorial como la referencia) -->
+                        <div class="photo-card group relative bg-[#12070a] rounded-xl overflow-hidden border border-dusty-rose/25 shadow-xl md:mt-6 cursor-pointer" onclick="openPhotoModal(1)">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img 
+                                    src="https://res.cloudinary.com/aqrnxaow/image/upload/v1797562228/WhatsApp_Image_202-12-15_at_4.02.05_PM.jpg" 
+                                    onerror="this.src='https://placehold.co/600x800/241116/e2c2c8?text=Momento+02'"
+                                    alt="Colección Otoño" 
+                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter brightness-90 contrast-110">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#12070a] via-transparent to-black/30"></div>
+                                
+                                <span class="absolute top-3 right-4 font-editorial text-2xl text-blush-petal/80 tracking-wider">/02</span>
+                                
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <h3 class="font-editorial text-xl text-blush-petal leading-tight">tardes de</h3>
+                                    <p class="font-editorial italic text-lg text-dusty-rose leading-tight">complicidad</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FOTO 3 -->
+                        <div class="photo-card group relative bg-[#12070a] rounded-xl overflow-hidden border border-dusty-rose/25 shadow-xl cursor-pointer" onclick="openPhotoModal(2)">
+                            <div class="relative aspect-[3/4] overflow-hidden">
+                                <img 
+                                    src="https://res.cloudinary.com/aqrnxaow/image/upload/v1797563048/WhatsApp_Image_202-12-15_at_3.59.05_PM.jpg" 
+                                    onerror="this.src='https://placehold.co/600x800/241116/e2c2c8?text=Momento+03'"
+                                    alt="Colección Eterna" 
+                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter brightness-90 contrast-110">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#12070a] via-transparent to-black/30"></div>
+                                
+                                <span class="absolute top-3 right-4 font-editorial text-2xl text-blush-petal/80 tracking-wider">/03</span>
+                                
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <h3 class="font-editorial text-xl text-blush-petal leading-tight">promesas</h3>
+                                    <p class="font-editorial italic text-lg text-dusty-rose leading-tight">por cumplir</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Firma Final de la Carta -->
+                <div class="mt-12 pt-8 border-t border-dusty-rose/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-center sm:text-left">
+                        <p class="font-sans-clean text-[11px] uppercase tracking-[0.25em] text-dusty-rose">Con todo mi cariño,</p>
+                        <p class="font-script text-4xl text-blush-petal mt-1">Siempre Tuya</p>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleMusic()" class="px-5 py-2.5 rounded-full bg-dusty-rose/20 hover:bg-dusty-rose/35 border border-dusty-rose/40 text-xs font-sans-clean tracking-widest uppercase text-blush-petal transition-all flex items-center gap-2 cursor-pointer">
+                            <i id="letter-music-icon" class="fas fa-volume-up"></i>
+                            <span id="letter-music-text">Música Activa</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- MODAL PARA VER FOTO EN GRANDE              -->
+    <!-- ========================================== -->
+    <div id="photo-modal" onclick="closePhotoModal()" class="fixed inset-0 z-50 hidden bg-[#0d0407]/95 backdrop-blur-lg flex items-center justify-center p-4 transition-opacity duration-300">
+        <div onclick="event.stopPropagation()" class="relative max-w-lg w-full bg-[#1a0b0f] border border-dusty-rose/40 rounded-2xl overflow-hidden shadow-2xl">
+            <button onclick="closePhotoModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/60 text-blush-petal hover:bg-dusty-rose/40 flex items-center justify-center transition-colors cursor-pointer">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modal-img" src="" alt="Recuerdo ampliado" class="w-full max-h-[65vh] object-cover">
+            <div class="p-6 text-center">
+                <span id="modal-num" class="font-editorial text-sm text-dusty-rose tracking-widest">/01</span>
+                <h4 id="modal-title" class="font-script text-4xl text-blush-petal mt-1">Título</h4>
+                <p id="modal-desc" class="font-editorial italic text-base text-dusty-rose/90 mt-2">Descripción del recuerdo.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página discreto -->
+    <footer class="relative z-20 py-4 text-center">
+        <p class="font-sans-clean text-[10px] tracking-[0.3em] uppercase text-dusty-rose/50">
+            Creado especialmente para ti • Jardín Secreto
+        </p>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- LÓGICA INTERACTIVA (JAVASCRIPT)            -->
+    <!-- ========================================== -->
+    <script src="script.js"></script>
+</body>
+</html>
